@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zedforge Studio — Forged for the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#042C53;--blue:#185FA5;--accent:#378ADD;--light:#E6F1FB;--pale:#B5D4F4;--white:#ffffff;--gray:#f4f7fb;--text:#0d1b2a;--muted:#5a7a9a;--border:rgba(24,95,165,0.12);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Space Grotesk',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,44,83,0.97);backdrop-filter:blur(12px);border-bottom:0.5px solid rgba(55,138,221,0.2);}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-icon{width:36px;height:36px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.nav-logo-text{font-size:15px;font-weight:700;color:var(--light);letter-spacing:0.06em;}
+.nav-logo-text span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;color:rgba(182,212,244,0.7);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--light);}
+.nav-cta{font-size:12px;font-weight:600;color:var(--navy);background:var(--accent);padding:8px 20px;border-radius:6px;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:var(--pale);}
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 0 0;}
+.hero-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(24,95,165,0.08) 79px,rgba(24,95,165,0.08) 80px),repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(24,95,165,0.08) 79px,rgba(24,95,165,0.08) 80px);}
+.hero-glow{position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(55,138,221,0.15) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(55,138,221,0.15);border:0.5px solid rgba(55,138,221,0.3);color:var(--pale);font-size:11px;font-weight:600;padding:6px 14px;border-radius:99px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.hero-h1{font-size:52px;font-weight:700;color:var(--light);line-height:1.1;letter-spacing:-0.02em;margin-bottom:1.25rem;}
+.hero-h1 span{color:var(--accent);}
+.hero-p{font-size:16px;color:rgba(182,212,244,0.7);line-height:1.7;margin-bottom:2rem;font-weight:300;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:var(--navy);font-size:13px;font-weight:700;padding:12px 28px;border-radius:6px;text-decoration:none;transition:all 0.2s;display:inline-block;}
+.btn-primary:hover{background:var(--pale);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--pale);font-size:13px;font-weight:500;padding:12px 28px;border-radius:6px;text-decoration:none;border:0.5px solid rgba(182,212,244,0.3);transition:all 0.2s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--pale);color:var(--light);}
+.hero-card{background:rgba(12,68,124,0.6);border:0.5px solid rgba(55,138,221,0.25);border-radius:12px;padding:1.25rem;backdrop-filter:blur(8px);margin-bottom:12px;}
+.hero-card-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.hero-card-title{font-size:15px;font-weight:600;color:var(--light);margin-bottom:4px;}
+.hero-card-sub{font-size:12px;color:rgba(182,212,244,0.6);}
+.hero-card-tag{display:inline-block;font-size:10px;padding:3px 10px;border-radius:99px;background:rgba(55,138,221,0.2);color:var(--pale);margin-top:8px;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(55,138,221,0.15);border-radius:12px;overflow:hidden;}
+.hero-stat{background:rgba(4,44,83,0.8);padding:1rem;text-align:center;}
+.hero-stat-num{font-size:22px;font-weight:700;color:var(--accent);}
+.hero-stat-label{font-size:10px;color:rgba(182,212,244,0.6);margin-top:2px;}
+section{padding:5rem 0;}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:0.75rem;}
+.section-title{font-size:36px;font-weight:700;color:var(--text);line-height:1.2;letter-spacing:-0.02em;margin-bottom:1rem;}
+.section-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:560px;font-weight:300;}
+#products{background:var(--gray);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;}
+.product-card{background:var(--white);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(24,95,165,0.1);}
+.product-thumb{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.product-thumb-sgc{background:var(--navy);}
+.product-thumb-se{background:#0a2e1a;}
+.product-thumb-lw{background:#1a1208;}
+.product-thumb-pattern{position:absolute;inset:0;opacity:0.3;}
+.product-thumb-icon{font-size:48px;position:relative;z-index:1;}
+.product-thumb-badge{position:absolute;top:12px;right:12px;font-size:9px;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:0.06em;z-index:1;}
+.badge-live{background:rgba(29,158,117,0.2);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.3);}
+.badge-soon{background:rgba(239,159,39,0.2);color:#EF9F27;border:0.5px solid rgba(239,159,39,0.3);}
+.product-body{padding:1.25rem;}
+.product-type{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+.product-name{font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-0.01em;}
+.product-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:1rem;font-weight:300;}
+.product-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;}
+.product-tag{font-size:10px;padding:3px 10px;border-radius:99px;background:var(--gray);color:var(--muted);font-weight:500;}
+.product-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;transition:color 0.2s;}
+.product-link:hover{color:var(--accent);}
+#services{background:var(--white);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.service-card{padding:1.5rem;border:0.5px solid var(--border);border-radius:16px;transition:border-color 0.2s,background 0.2s;}
+.service-card:hover{border-color:var(--blue);background:var(--gray);}
+.service-icon{width:44px;height:44px;background:var(--light);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.service-name{font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.service-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;}
+.service-list{margin-top:12px;display:flex;flex-direction:column;gap:4px;}
+.service-list-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.service-list-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+#about{background:var(--navy);}
+#about .section-title{color:var(--light);}
+#about .section-sub{color:rgba(182,212,244,0.7);}
+#about .section-label{color:var(--accent);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-mission{font-size:15px;color:rgba(182,212,244,0.8);line-height:1.8;font-weight:300;margin-top:1.5rem;}
+.team{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.team-card{background:rgba(12,68,124,0.5);border:0.5px solid rgba(55,138,221,0.2);border-radius:12px;padding:1.25rem;display:flex;align-items:center;gap:1rem;}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--light);flex-shrink:0;}
+.team-name{font-size:15px;font-weight:600;color:var(--light);}
+.team-role{font-size:12px;color:rgba(182,212,244,0.6);margin-top:2px;}
+.team-detail{font-size:11px;color:rgba(182,212,244,0.4);margin-top:4px;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2rem;}
+.value{padding:1rem;background:rgba(12,68,124,0.4);border-radius:10px;border:0.5px solid rgba(55,138,221,0.15);}
+.value-title{font-size:13px;font-weight:600;color:var(--light);margin-bottom:4px;}
+.value-desc{font-size:11px;color:rgba(182,212,244,0.5);line-height:1.5;}
+#contact{background:var(--gray);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-info{margin-top:2rem;display:flex;flex-direction:column;gap:1rem;}
+.contact-item{display:flex;align-items:flex-start;gap:12px;padding:1rem;background:var(--white);border-radius:10px;border:0.5px solid var(--border);}
+.contact-item-icon{width:36px;height:36px;background:var(--light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-item-label{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.contact-item-val{font-size:13px;font-weight:500;color:var(--text);}
+.contact-form{background:var(--white);border:0.5px solid var(--border);border-radius:16px;padding:1.75rem;margin-top:2rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block;}
+.form-input{width:100%;padding:10px 14px;border:0.5px solid rgba(24,95,165,0.2);border-radius:8px;font-size:13px;font-family:inherit;color:var(--text);background:var(--gray);outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--blue);background:var(--white);}
+textarea.form-input{resize:vertical;min-height:100px;}
+.form-btn{width:100%;background:var(--blue);color:var(--white);font-size:13px;font-weight:700;padding:12px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;letter-spacing:0.04em;transition:background 0.2s;margin-top:4px;}
+.form-btn:hover{background:var(--accent);}
+footer{background:var(--navy);padding:3rem 0 1.5rem;border-top:0.5px solid rgba(55,138,221,0.15);}
+.footer-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.footer-brand-name{font-size:15px;font-weight:700;color:var(--light);letter-spacing:0.06em;margin-bottom:8px;}
+.footer-brand-name span{color:var(--accent);}
+.footer-brand-tag{font-size:11px;color:rgba(182,212,244,0.5);font-style:italic;margin-bottom:12px;}
+.footer-brand-desc{font-size:12px;color:rgba(182,212,244,0.4);line-height:1.7;font-weight:300;}
+.footer-col-title{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(182,212,244,0.4);margin-bottom:12px;}
+.footer-col-link{display:block;font-size:12px;color:rgba(182,212,244,0.6);text-decoration:none;margin-bottom:8px;transition:color 0.2s;}
+.footer-col-link:hover{color:var(--light);}
+.footer-bottom{border-top:0.5px solid rgba(55,138,221,0.1);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:11px;color:rgba(182,212,244,0.3);}
+.footer-itch{font-size:11px;color:var(--accent);text-decoration:none;}
+@media(max-width:768px){
+  .hero-inner,.about-inner,.contact-inner,.footer-top{grid-template-columns:1fr;}
+  .hero-h1{font-size:36px;}
+  .nav-links{display:none;}
+  .section-title{font-size:28px;}
+  .about-values{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="2" width="8" height="8" rx="2" fill="#378ADD"/>
+          <rect x="12" y="2" width="8" height="8" rx="2" fill="#85B7EB"/>
+          <rect x="2" y="12" width="8" height="8" rx="2" fill="#85B7EB"/>
+          <rect x="12" y="12" width="8" height="8" rx="2" fill="#E6F1FB"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">ZEDFORGE <span>STUDIO</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://zedforgestudio.itch.io" target="_blank" class="nav-cta">Play our games</a>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><div class="hero-badge-dot"></div>Global · Games · Apps · Software</div>
+      <h1 class="hero-h1">Forged for<br>the <span>future.</span></h1>
+      <p class="hero-p">Zedforge Studio builds immersive games, powerful software, and digital products that make an impact — for users everywhere.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">Explore our products</a>
+        <a href="#contact" class="btn-ghost">Work with us</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-card-label">Latest game</div>
+        <div class="hero-card-title">Shadow Gate Chronicles</div>
+        <div class="hero-card-sub">Choose your class. Battle through the gates. Face the boss.</div>
+        <div class="hero-card-tag">Action RPG · Browser · Free</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Also available</div>
+        <div class="hero-card-title">Snakes Evolution</div>
+        <div class="hero-card-sub">Classic snake reimagined — 3 stages, 3 difficulty levels.</div>
+        <div class="hero-card-tag">Arcade · Browser · Free</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">2</div><div class="hero-stat-label">Games live</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">3+</div><div class="hero-stat-label">Products</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">🌍</div><div class="hero-stat-label">Global</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <div class="section-label">What we ship</div>
+    <h2 class="section-title">Our products</h2>
+    <p class="section-sub">From browser games to culture platforms — every product we build is crafted with purpose and precision.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-thumb product-thumb-sgc">
+          <div class="product-thumb-pattern" style="background:repeating-linear-gradient(45deg,rgba(55,138,221,0.1),rgba(55,138,221,0.1) 10px,transparent 10px,transparent 20px);"></div>
+          <div class="product-thumb-icon">⚔️</div>
+          <div class="product-thumb-badge badge-live">FREE TO PLAY</div>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Browser Game</div>
+          <div class="product-name">Shadow Gate Chronicles</div>
+          <div class="product-desc">A dark fantasy action RPG where you choose your class and battle through increasingly challenging levels — each ending in an epic boss fight.</div>
+          <div class="product-tags"><span class="product-tag">Action RPG</span><span class="product-tag">Dark Fantasy</span><span class="product-tag">Browser</span></div>
+          <a href="https://zedforgestudio.itch.io" target="_blank" class="product-link">Play on itch.io →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb product-thumb-se">
+          <div class="product-thumb-pattern" style="background:repeating-linear-gradient(0deg,rgba(29,158,117,0.15),rgba(29,158,117,0.15) 8px,transparent 8px,transparent 16px);"></div>
+          <div class="product-thumb-icon">🐍</div>
+          <div class="product-thumb-badge badge-live">FREE TO PLAY</div>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Browser Game</div>
+          <div class="product-name">Snakes Evolution</div>
+          <div class="product-desc">A reimagined take on the classic snake game. Eat, grow, and evolve through 3 distinct stages with 3 difficulty levels. Simple to start, hard to master.</div>
+          <div class="product-tags"><span class="product-tag">Arcade</span><span class="product-tag">Casual</span><span class="product-tag">Browser</span></div>
+          <a href="https://zedforgestudio.itch.io" target="_blank" class="product-link">Play on itch.io →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb product-thumb-lw">
+          <div class="product-thumb-pattern" style="background:repeating-linear-gradient(135deg,rgba(127,119,221,0.15),rgba(127,119,221,0.15) 10px,transparent 10px,transparent 20px);"></div>
+          <div class="product-thumb-icon">🌍</div>
+          <div class="product-thumb-badge badge-soon">COMING SOON</div>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Web Platform</div>
+          <div class="product-name">Lorewell</div>
+          <div class="product-desc">A rich reading platform for exploring the cultures, customs, and heritage of people around the world. Discover stories that connect humanity.</div>
+          <div class="product-tags"><span class="product-tag">Culture</span><span class="product-tag">Reading</span><span class="product-tag">Heritage</span></div>
+          <a href="#contact" class="product-link">Get notified →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-label">Work with us</div>
+    <h2 class="section-title">IT services</h2>
+    <p class="section-sub">Beyond our own products, we partner with businesses and individuals to build custom digital solutions.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#185FA5" stroke-width="1.5"/><path d="M7 11l3 3 5-5" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="service-name">Custom software development</div>
+        <div class="service-desc">Tailored software solutions built from scratch — web apps, desktop tools, and browser-based products that fit your exact needs.</div>
+        <div class="service-list">
+          <div class="service-list-item">Web applications</div>
+          <div class="service-list-item">Desktop software</div>
+          <div class="service-list-item">Browser-based tools</div>
+          <div class="service-list-item">API integrations</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#185FA5" stroke-width="1.5"/><path d="M11 7v4l3 3" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="service-name">IT support & consulting</div>
+        <div class="service-desc">Technical guidance and ongoing support to keep your systems running smoothly and your team moving forward.</div>
+        <div class="service-list">
+          <div class="service-list-item">Technical consulting</div>
+          <div class="service-list-item">System setup & configuration</div>
+          <div class="service-list-item">Troubleshooting & maintenance</div>
+          <div class="service-list-item">Tech strategy advice</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 6h14M4 11h10M4 16h6" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="service-name">Game & app development</div>
+        <div class="service-desc">Want a custom game or app built for your brand? We bring the same craft we use on our own products to yours.</div>
+        <div class="service-list">
+          <div class="service-list-item">Browser game development</div>
+          <div class="service-list-item">Mobile app development</div>
+          <div class="service-list-item">Interactive experiences</div>
+          <div class="service-list-item">Gamification projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div>
+        <div class="section-label">Who we are</div>
+        <h2 class="section-title">Built by makers,<br>for the world.</h2>
+        <p class="about-mission">Zedforge Studio is a two-person studio based in Kumasi, Ghana, building games, software, and digital products for a global audience. We believe great software doesn't need a big team — just sharp focus, real craft, and a drive to ship things that matter.</p>
+        <div class="about-values">
+          <div class="value"><div class="value-title">Quality first</div><div class="value-desc">Every product we ship is built with care and precision.</div></div>
+          <div class="value"><div class="value-title">Global mindset</div><div class="value-desc">Built in Ghana, designed for the world.</div></div>
+          <div class="value"><div class="value-title">Lean & focused</div><div class="value-desc">Small team, big output. We move fast and ship smart.</div></div>
+          <div class="value"><div class="value-title">Always growing</div><div class="value-desc">More products, more impact — always forging ahead.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="team">
+          <div class="team-card">
+            <div class="avatar">SA</div>
+            <div>
+              <div class="team-name">Sedolf Adjei</div>
+              <div class="team-role">Co-founder & CEO</div>
+              <div class="team-detail">Kumasi, Ghana · sedolfadjei@gmail.com</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar">PN</div>
+            <div>
+              <div class="team-name">Prince Nti Baah</div>
+              <div class="team-role">Co-founder</div>
+              <div class="team-detail">Zedforge Studio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get in touch</div>
+        <h2 class="section-title">Let's build something together.</h2>
+        <p class="section-sub">Whether you need custom software, IT support, or just want to say hello — we'd love to hear from you.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 4h12a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="#185FA5" stroke-width="1.5"/><path d="M2 5l7 5 7-5" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div><div class="contact-item-label">Email</div><div class="contact-item-val">sedolfadjei@gmail.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3h3l1.5 4-2 1.5a11 11 0 005 5L12 11l4 1.5V16a1 1 0 01-1 1C6 17 1 12 1 5a1 1 0 011-1z" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="contact-item-label">Phone</div><div class="contact-item-val">+233 535 314 711</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1C5.686 1 3 3.686 3 7c0 4 6 10 6 10s6-6 6-10c0-3.314-2.686-6-6-6z" stroke="#185FA5" stroke-width="1.5"/><circle cx="9" cy="7" r="2" stroke="#185FA5" stroke-width="1.5"/></svg></div>
+            <div><div class="contact-item-label">Location</div><div class="contact-item-val">Kumasi, Ghana · Global</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#185FA5" stroke-width="1.5"/><path d="M5 8h8M5 11h5" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div><div class="contact-item-label">Games</div><div class="contact-item-val">zedforgestudio.itch.io</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-group"><label class="form-label">Your name</label><input type="text" class="form-input" placeholder="John Doe"/></div>
+          <div class="form-group"><label class="form-label">Email address</label><input type="email" class="form-input" placeholder="john@example.com"/></div>
+          <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input" placeholder="Custom software / IT support / Other"/></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" placeholder="Tell us about your project..."></textarea></div>
+          <button class="form-btn" id="send-btn">Send message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">ZEDFORGE <span>STUDIO</span></div>
+        <div class="footer-brand-tag">Forged for the future.</div>
+        <div class="footer-brand-desc">A global game and software studio based in Kumasi, Ghana. Building products that think ahead.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Products</div>
+        <a href="https://zedforgestudio.itch.io" target="_blank" class="footer-col-link">Shadow Gate Chronicles</a>
+        <a href="https://zedforgestudio.itch.io" target="_blank" class="footer-col-link">Snakes Evolution</a>
+        <a href="#" class="footer-col-link">Lorewell (coming soon)</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Studio</div>
+        <a href="#about" class="footer-col-link">About us</a>
+        <a href="#services" class="footer-col-link">Services</a>
+        <a href="#contact" class="footer-col-link">Contact</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <a href="https://zedforgestudio.itch.io" target="_blank" class="footer-col-link">itch.io</a>
+        <a href="mailto:sedolfadjei@gmail.com" class="footer-col-link">Email us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Zedforge Studio · Kumasi, Ghana · All rights reserved</div>
+      <a href="https://zedforgestudio.itch.io" target="_blank" class="footer-itch">zedforgestudio.itch.io →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('send-btn').addEventListener('click', function() {
+  const inputs = document.querySelectorAll('.form-input');
+  let filled = true;
+  inputs.forEach(i => { if (!i.value.trim()) filled = false; });
+  if (filled) {
+    this.textContent = "Message sent! We'll be in touch.";
+    this.style.background = '#1D9E75';
+    setTimeout(() => { this.textContent = 'Send message'; this.style.background = ''; inputs.forEach(i => i.value = ''); }, 3000);
+  } else {
+    this.textContent = 'Please fill in all fields.';
+    this.style.background = '#E24B4A';
+    setTimeout(() => { this.textContent = 'Send message'; this.style.background = ''; }, 2000);
+  }
+});
+</script>
+</body>
+</html>
